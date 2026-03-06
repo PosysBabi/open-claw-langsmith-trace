@@ -1,0 +1,55 @@
+{
+  "id": "openclaw-langsmith-trace",
+  "name": "OpenClaw LangSmith Trace",
+  "version": "0.1.0",
+  "description": "Report OpenClaw execution traces to LangSmith via OpenTelemetry",
+  "type": "plugin",
+  "entry": "./index.js",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "endpoint": {
+        "type": "string",
+        "default": "https://api.smith.langchain.com/v1/otel/v1/traces",
+        "description": "LangSmith OTLP endpoint URL"
+      },
+      "apiKey": {
+        "type": "string",
+        "default": "",
+        "description": "LangSmith API Key (x-api-key)"
+      },
+      "projectName": {
+        "type": "string",
+        "default": "openclaw-project",
+        "description": "LangSmith Project Name"
+      },
+      "serviceName": {
+        "type": "string",
+        "default": "openclaw-agent",
+        "description": "Service name for traces"
+      },
+      "debug": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable debug logging"
+      },
+      "batchSize": {
+        "type": "number",
+        "default": 10,
+        "description": "Number of spans to buffer before sending"
+      },
+      "batchInterval": {
+        "type": "number",
+        "default": 5000,
+        "description": "Maximum time (ms) to wait before sending buffered spans"
+      },
+      "enabledHooks": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of hooks to enable (if not set, all hooks are enabled)"
+      }
+    }
+  }
+}

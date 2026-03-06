@@ -1,0 +1,50 @@
+{
+  "name": "openclaw-langsmith-trace",
+  "version": "0.1.0",
+  "description": "OpenClaw Plugin for reporting traces to LangSmith via OpenTelemetry",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "openclaw": {
+    "extensions": ["./index.js"]
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json"
+  ],
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "langsmith",
+    "tracing",
+    "opentelemetry"
+  ],
+  "author": "PosysBabi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PosysBabi/open-claw-langsmith-trace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PosysBabi/open-claw-langsmith-trace/issues"
+  },
+  "homepage": "https://github.com/PosysBabi/open-claw-langsmith-trace#readme",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.7.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.48.0",
+    "@opentelemetry/resources": "^1.22.0",
+    "@opentelemetry/sdk-trace-base": "^1.22.0",
+    "@opentelemetry/semantic-conventions": "^1.22.0"
+  }
+}
